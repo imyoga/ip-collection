@@ -6,12 +6,21 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "start:prod": "node dist/index.cjs",
+    "dev": "node --watch src/index.js",
+    "build": "node scripts/build.mjs",
+    "clean": "node -e \"import fs from 'node:fs'; fs.rmSync('dist', { recursive: true, force: true });\""
+  },
+  "engines": {
+    "node": ">=20"
   },
   "license": "MIT",
   "dependencies": {
     "better-sqlite3": "^11.9.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
   }
 }

@@ -2,10 +2,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
-dotenv.config();
+function getRootDir() {
+  if (typeof __dirname !== 'undefined') {
+    return __dirname;
+  }
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, '..');
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+}
+
+dotenv.config({ path: path.join(getRootDir(), '.env') });
+
+const rootDir = getRootDir();
 
 export const config = {
   port: Number(process.env.PORT) || 3000,
