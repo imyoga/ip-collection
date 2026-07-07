@@ -1,0 +1,17 @@
+{
+  "name": "ip-monitoring",
+  "version": "1.0.0",
+  "description": "HTTP request monitoring server with SQLite logging and paginated API",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.9.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
